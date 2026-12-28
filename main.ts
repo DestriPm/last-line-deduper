@@ -1,3 +1,8 @@
+/**
+ * Last-Line Deduper
+ * This script reads a file and dedups it, keeping only the last occurrence of each line.
+ * It's designed to be fast and simple.
+ */
 const fs = require('fs');
 
 function dedup(inputPath, outputPath) {
