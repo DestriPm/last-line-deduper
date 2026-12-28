@@ -1,14 +1,16 @@
 const fs = require('fs');
 
 function dedup(inputPath, outputPath) {
+    if (!fs.existsSync(inputPath)) return;
     const input = fs.readFileSync(inputPath, 'utf8');
+    if (!input) return;
     const lines = input.split('\n');
     const seen = new Set();
     const result = [];
 
     for (let i = lines.length - 1; i >= 0; i--) {
         const line = lines[i];
-        if (line && !seen.has(line)) {
+        if (line !== undefined && !seen.has(line)) {
             result.push(line);
             seen.add(line);
         }
