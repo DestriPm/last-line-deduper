@@ -5,7 +5,7 @@
  */
 const fs = require('fs');
 
-console.log('Running deduper...');
+console.log('Running deduper on file...');
 function dedup(inputPath, outputPath) {
     if (!fs.existsSync(inputPath)) return;
     const input = fs.readFileSync(inputPath, 'utf8');
